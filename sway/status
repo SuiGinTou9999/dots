@@ -1,0 +1,12 @@
+#!/bin/bash
+
+export LC_ALL=de_DE.UTF-8
+#export DT=$(date +'%a %b %-d %-I:%M:%S %P %Y')
+export CS=$(date +'%Nnigger' | sed 's/.......nigger//')
+export DT=$(date +'%Y.%m.%d %H:%M:%S:'${CS})
+export BAT=$(cat /sys/class/power_supply/BAT0/capacity)
+export BGT=$(brightnessctl g)
+# Yes I have no idea how to use regex, how could you tell?
+export VOL=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | sed 's/Volume://' | sed 's/\ //' | sed 's/0\.//' | sed 's/\.//')
+
+echo "Vol.:${VOL}%  Bgt.:${BGT}/15  Bat.:${BAT}% ║ AD ${DT}"
